@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To My Boyfriend</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+  :root{
+    --accent1: #d78bf5;
+    --accent2: #ffaef0;
+    --ribbon: #fff8f9;
+    --card-bg: #fff7fb;
+    --glass: rgba(255,255,255,0.12);
+    --shadow-strong: rgba(0,0,0,0.35);
+  }
+
+  /* Reset */
+  *{box-sizing:border-box}
+  html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  color: #222;
+  /* พื้นหลังม่วงพาสเทลสว่าง + ไล่สี */
+  background: linear-gradient(135deg, #f3e8ff, #e5d4ff, #d9c2ff);
+  background-size: 400% 400%;
+  animation: pastelFlow 15s ease infinite;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow:hidden;
+}
+
+/* เพิ่มเอฟเฟกต์สีขยับเบาๆ */
+@keyframes pastelFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+  /* Background photo */
+  .bg{
+    position:fixed;
+    inset:0;
+    background-image: url('assets/photo.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: saturate(0.95) contrast(0.9);
+    z-index:0;
+  }
+  .bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(234, 160, 255, 0.674), rgba(255, 223, 223, 0.48));
+    pointer-events:none;
+  }
+
+  /* Layout center */
+  .stage{
+    position:relative;
+    z-index:5;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+    flex-direction:column;
+    padding:28px;
+  }
+
+  h1.title{
+    margin:0;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(28px,5vw,54px);
+    color: #fff;
+    text-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 2px 6px rgba(255,111,176,0.06);
+    letter-spacing:1px;
+    z-index:6;
+  }
+  p.subtitle{
+    margin:6px 0 0 0;
+    color: rgba(255,255,255,0.9);
+    font-size:14px;
+    z-index:6;
+  }
+
+  /* Gift wrapper (perspective for 3D) */
+  .gift-wrapper{
+    width: 200px;
+    height: 200px;
+    perspective: 1100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:6;
+  }
+
+  /* 3D Gift box */
+  .gift {
+    position: relative;
+    width: 160px;
+    height: 100px;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(.2,.9,.2,1);
+    cursor: pointer;
+    will-change: transform;
+  }
+  .gift:focus { outline: none; box-shadow: 0 0 0 8px rgba(255,111,176,0.12); border-radius:12px; }
+
+  /* Box body */
+  .box-body{
+    position:absolute;
+    width: 160px;
+    height:100px;
+    bottom: 0.65;
+    left:0;
+    background: linear-gradient(160deg, var(--accent1), var(--accent2));
+    border-radius:14px;
+    box-shadow:
+      0 18px 40px rgba(0,0,0,0.45),
+      inset 0 -8px 18px rgba(0,0,0,0.12),
+      0 4px 12px rgba(255,255,255,0.03);
+    transform: translateZ(0px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* Lid - sits above box, will rotate on X to open */
+  .lid{
+    width: 160px;
+    height:38px;
+    left:-15px;
+    top:-34px;
+
+    background: linear-gradient(160deg, #f8a5d0, hsl(286, 87%, 78%));
+    border-radius: 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.35), inset 0 -6px 12px rgba(0,0,0,0.08);
+    transform-origin: 50% 100%; /* rotate around bottom edge */
+    transform: rotateX(0deg) translateZ(60px);
+    transition: transform 0.9s cubic-bezier(.2,.9,.2,1);
+    z-index:9;
+  }
+
+  /* inner lip for depth */
+  .lid::after{
+    content:"";
+    position:absolute;
+    inset:auto 12px 6px 12px;
+    height:8px;
+    background: rgba(255,255,255,0.06);
+    border-radius:6px;
+  }
+
+  /* Ribbon */
+  .ribbon-vert, .ribbon-horz{
+    position:absolute;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.885), rgba(255,255,255,0.7));
+    border-radius:6px;
+    mix-blend-mode: overlay;
+    z-index:8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .ribbon-vert{
+    width: 22px;
+    height:145px;
+    left: calc(50% - 11px);
+    top: calc(50% - 60px);
+    transform: translateZ(50px);
+  }
+  .ribbon-horz{
+    height:22px;
+    width:160px;
+    left:0;
+    top: calc(50% - 0.75px);
+    transform: translateZ(50px);
+  }
+
+  /* Bow (two loops) */
+  .bow{
+    position:absolute;
+    left:50%;
+    top:-10px;
+    transform: translateX(-50%) translateZ(70px);
+    z-index:11;
+    width:64px;
+    height:40px;
+  }
+  .bow .loop{
+    position:absolute;
+    width:36px;
+    height:26px;
+    background: linear-gradient(180deg,#fff0f6,#ffe6f0);
+    border-radius: 50% 50% 20% 20%;
+    transform-origin:center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12), inset 0 -4px 8px rgba(255,255,255,0.7);
+  }
+  .bow .left { left:0; transform: rotate(-25deg); }
+  .bow .right{ right:0; transform: rotate(25deg); }
+  .bow .knot{
+    position:absolute;
+    left:50%;
+    top:8px;
+    transform: translateX(-50%) rotate(45deg);
+    width:16px;
+    height:16px;
+    background: linear-gradient(180deg,#fff, #ffdcee);
+    border-radius:4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  /* Shadow reflection below the gift */
+  .gift-shadow{
+    position:absolute;
+    left:50%;
+    bottom:-12px;
+    transform: translateX(-50%);
+    width:180px;
+    height:36px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.35), rgba(0,0,0,0.06) 60%);
+    filter: blur(10px);
+    z-index:1;
+  }
+
+  /* Open state */
+  .gift.open .lid{
+    transform: rotateX(-105deg) translateZ(12px) translateY(-8px);
+    transition: transform 1s cubic-bezier(.2,.9,.2,1);
+  }
+  .gift.open {
+    transform: translateY(-8px) rotateX(0deg) scale(1.02);
+  }
+  .gift.open .box-body {
+  box-shadow: 0 28px 56px rgba(0,0,0,0.42);
+}
+
+  /* Card popup (center) */
+  .popup {
+    position: fixed;
+    inset:0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+    background: rgba(0,0,0,0.48);
+    backdrop-filter: blur(4px);
+  }
+  .popup.show { display:flex; }
+
+  .card {
+    width: min(420px, 86%);
+    background: linear-gradient(180deg, var(--card-bg), #fff);
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.36), 0 2px 8px rgba(255,200,230,0.06);
+    transform-origin:center;
+    animation: cardPop 0.48s cubic-bezier(.2,.9,.2,1);
+    text-align:center;
+    font-family: 'Poppins', sans-serif;
+  }
+  .card h2{
+    margin: 0 0 8px 0;
+    font-family:'Fredoka One',sans-serif;
+    color: var(--accent2);
+  }
+  .card p{ margin:0 0 18px 0; color:#444; line-height:1.5; }
+  .card .cta {
+    display:inline-flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+  }
+  .btn {
+    padding:10px 18px;
+    border-radius:999px;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow: 0 6px 20px rgba(255,111,176,0.12);
+  }
+  .btn-close { background: #fff; color: #ff4d86; }
+  .btn-share { background: var(--accent2); color: #fff; }
+
+  @keyframes cardPop {
+    0%{ transform: scale(0.6); opacity:0 }
+    70%{ transform: scale(1.05); opacity:1 }
+    100%{ transform: scale(1); opacity:1 }
+  }
+
+  /* Hearts */
+  .heart {
+    position: fixed;
+    bottom:-30px;
+    font-size: 22px;
+    pointer-events:none;
+    z-index:45;
+    animation: heartRise linear forwards;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  @keyframes heartRise {
+    0% { transform: translateY(0) scale(.9); opacity:1; }
+    100% { transform: translateY(-120vh) scale(1.15); opacity:0;}
+  }
+
+  /* Confetti pieces */
+  .confetti {
+    position: fixed;
+    width:8px;
+    height:12px;
+    background: var(--accent1);
+    z-index:50;
+    opacity:0.95;
+    transform-origin:center;
+    will-change: transform, opacity;
+  }
+
+  /* small responsive tweak */
+  @media (max-width:480px){
+    .gift { width:140px; }
+    .gift .box-body { height:88px; width:140px }
+    .lid { width:168px; left:-14px }
+    .gift-wrapper{ width:180px }
+    .title{ font-size:28px }
+  }
+
+  /* reduce motion */
+  @media (prefers-reduced-motion: reduce){
+    .gift, .lid, .heart, .confetti { animation: none !important; transition:none !important; }
+  }
+  </style>
+</head>
+<body>
+   
+<div class="heart-container"></div>
+
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="stage" role="main" aria-labelledby="title">
+    <h1 id="title" class="title">To My Teerak</h1>
+    <p class="subtitle">คลิกที่กล่องเพื่อเปิด</p>
+
+    <div class="gift-wrapper">
+      <div id="gift" class="gift" role="button" tabindex="0" aria-pressed="false" aria-label="Open gift box">
+        <div class="lid" aria-hidden="true"></div>
+        <div class="box-body" aria-hidden="true"></div>
+        <div class="ribbon-vert" aria-hidden="true"></div>
+        <div class="ribbon-horz" aria-hidden="true"></div>
+        <div class="bow" aria-hidden="true">
+          <div class="loop left"></div>
+          <div class="loop right"></div>
+          <div class="knot"></div>
+        </div>
+      </div>
+      <div class="gift-shadow" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <!-- Popup Card -->
+  <div id="popup" class="popup" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="card" role="document">
+      <h2>To N'Na </h2>
+      <p>ก๊อกๆ ที่รักของเค้า～เค้ามาส่งกำลังใจ 💖 
+            อยากจะบอกที่รักว่าเค้าอยู่ตรงนี้ข้างๆที่รักเสมอ～ ไม่ว่าจะเจอปัญหา เรื่องยากแค่ไหนเราก็จะผ่านมันไปได้ด้วยกันนะ
+            ที่รักเป็นเหมือนของขวัญที่พระเจ้ามอบให้เค้าเลย ขอบคุณพระเจ้าที่ให้เราทั้งสองคนได้เจอกัน ในเวลาที่ใช่ ถึงระยะทางจะไกล 
+            แต่ก็ถือเป็นตัวพิสูจน์นะ พวกเราทำได้อยู่แล้ว เค้าคิดถึงที่รักมากกกกกก～～นับวันรอเจอที่นะแล้ว 🥹
+            รักที่รักที่สุดในโลก✨</p>
+      <div class="cta">
+        <button class="btn btn-close" id="closeBtn">ปิด</button>
+        <button class="btn btn-share" id="shareBtn">แชร์</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio -->
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+
+<script>
+  // ---------- Elements ----------
+  const gift = document.getElementById('gift');
+  const popup = document.getElementById('popup');
+  const closeBtn = document.getElementById('closeBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const music = document.getElementById('music');
+
+  async function safePlayAudio() {
+    if (!music) return;
+    music.volume = 0.55;
+    try { await music.play(); }
+    catch(err){ console.log('Audio blocked until interaction', err); }
+  }
+
+  let opened = false;
+  function openGift(){
+    if(opened) return;
+    opened = true;
+    gift.classList.add('open');
+    gift.setAttribute('aria-pressed','true');
+
+    safePlayAudio();
+
+    setTimeout(()=>{
+      popup.classList.add('show');
+      popup.setAttribute('aria-hidden','false');
+      spawnConfettiBurst(20);
+      startHearts(10);
+    },700);
+  }
+
+  function closePopup(){
+    popup.classList.remove('show');
+    popup.setAttribute('aria-hidden','true');
+  }
+
+  gift.addEventListener('click', openGift);
+  gift.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openGift(); }
+  });
+  closeBtn.addEventListener('click', closePopup);
+
+  shareBtn.addEventListener('click', async ()=>{
+    try {
+      await navigator.clipboard.writeText(location.href);
+      shareBtn.textContent = 'ลิงก์ถูกคัดลอก!';
+      setTimeout(()=> shareBtn.textContent = 'แชร์',2200);
+    } catch(err){ alert('คัดลอกอัตโนมัติไม่ได้'); }
+  });
+
+  // Heart & Confetti
+  let heartInterval=null;
+  function createHeart(){
+    const el = document.createElement('div');
+    el.className='heart';
+    el.textContent='💖';
+    el.style.left = Math.random()*90+'vw';
+    el.style.fontSize=(18+Math.random()*24)+'px';
+    el.style.animationDuration=(3.8+Math.random()*2.5)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6500);
+  }
+  function startHearts(rate=600){
+    if(heartInterval) clearInterval(heartInterval);
+    heartInterval = setInterval(createHeart, rate);
+    setTimeout(()=> { if(heartInterval) clearInterval(heartInterval); heartInterval=null; },14000);
+  }
+
+  function spawnConfettiBurst(amount=25){
+    for(let i=0;i<amount;i++){ setTimeout(()=> spawnConfettiPiece(),i*16); }
+  }
+  function spawnConfettiPiece(){
+    const c=document.createElement('div');
+    c.className='confetti';
+    const colors=['#ff67b3','#ffd66a','#ff9ac4','#9be6ff','#ffd6f0'];
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.left=Math.random()*100+'vw';
+    c.style.width=(6+Math.random()*10)+'px';
+    c.style.height=(8+Math.random()*12)+'px';
+    c.style.top=(40+Math.random()*40)+'vh';
+    document.body.appendChild(c);
+    const dur=1600+Math.random()*1200;
+    const rot=Math.random()*720;
+    c.animate([
+      { transform:`translateY(0px) rotate(0deg)`, opacity:1 },
+      { transform:`translateY(${120+Math.random()*240}px) rotate(${rot}deg)`, opacity:0.05 }
+    ],{ duration:dur, easing:'cubic-bezier(.2,.8,.2,1)', iterations:1, fill:'forwards' });
+    setTimeout(()=>c.remove(),dur+80);
+  }
+
+  // Close on outside click or Esc
+  popup.addEventListener('click',(e)=>{ if(e.target===popup) closePopup(); });
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closePopup(); });
+</script>
+
+
+  
+
+</body>
+</html>

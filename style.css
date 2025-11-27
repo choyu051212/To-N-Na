@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* พื้นหลังม่วงพาสเทล */
+body {
+  background: radial-gradient(circle at 20% 20%, #b96eff, #e8d6ff 40%, #e0d5f4 70%, #8467d4);
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+/* เอฟเฟกต์ bokeh — แสงกลม ๆ */
+.bokeh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bokeh span {
+  position: absolute;
+  display: block;
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.3);
+  filter: blur(25px);
+  border-radius: 50%;
+  animation: floatBokeh 10s infinite ease-in-out;
+}
+/* กลิตเตอร์ */
+.sparkle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  top: 0; left: 0;
+  z-index: 2;
+}
+
+
+
+/* เอฟเฟกต์ลอย */
+@keyframes floatBokeh {
+  0%   { transform: translateY(0) scale(1); opacity: 0.7; }
+  50%  { transform: translateY(-40px) scale(1.15); opacity: 0.9; }
+  100% { transform: translateY(0) scale(1); opacity: 0.7; }
+}
+
+
+#title {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 48px;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+  z-index: 10;
+}
+
+/* Gift Box */
+#gift-box {
+  width: 180px;
+  height: 150px;
+  margin: 200px auto;
+  position: relative;
+  cursor: pointer;
+}
+
+.lid {
+  width: 100%;
+  height: 60px;
+  background: #ff9ac4;
+  border-radius: 8px 8px 0 0;
+  position: absolute;
+  top: 0;
+  transition: 0.8s;
+}
+
+/* 3D Gift Box */
+.gift-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+    cursor: pointer;
+}
+
+.gift-box {
+  width: 40vw;  
+  max-width: 150px; 
+  height: auto;
+}
+
+.heart {
+  font-size: 5vw; 
+  font-size: clamp(18px, 4vw, 32px);
+}
+
+.gift-box.open {
+  transform: translateY(-20px) rotateX(30deg); /* ตอนเปิด */
+}
+
+
+
+.box {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(145deg, #ff85c2, #ff5ba8);
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(255, 79, 152, 0.4);
+}
+
+.lid {
+    width: 140px;
+    height: 35px;
+    background: linear-gradient(145deg, #ff66b5, #ff3e99);
+    border-radius: 10px;
+    position: absolute;
+    top: -28px;
+    left: -10px;
+    z-index: 3;
+}
+
+.ribbon-vertical {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 18px;
+    height: 120px;
+    background: #ffffffaa;
+    transform: translateX(-50%);
+    border-radius: 8px;
+}
+
+.ribbon-horizontal {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 120px;
+    height: 18px;
+    background: #ffffffaa;
+    transform: translateY(-50%);
+    border-radius: 8px;
+}
+
+/* Animation: bounce */
+@keyframes bounceGift {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.05);
+    }
+}
+
+#gift-box.open .lid {
+  transform: rotateX(80deg);
+  transform-origin: top;
+}
+
+/* Card */
+#card {
+  width: 80%;
+  max-width: 350px;
+  padding: 20px;
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  transition: 0.7s;
+}
+/* Popup background */
+.popup-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none; /* ซ่อนก่อน */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px);
+}
+
+/* Card box */
+.card-content {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    animation: popIn 0.4s ease;
+    box-shadow: 0 0 25px #ffb2dd;
+}
+
+.card-content h2 {
+    margin-top: 0;
+    color: #ff5fa2;
+}
+
+.card-content p {
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Cute button */
+.card-content button {
+    background: #ff77c7;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card-content button:hover {
+    background: #ff5fa2;
+    transform: scale(1.05);
+}
+
+/* Pop animation */
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.hidden {
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  pointer-events: none;
+}
+
+/* Hearts animation */
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* รูปหัวใจ */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: pink;
+  transform: rotate(-45deg);
+  animation: floatUp 3s forwards;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: pink;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  top: 0;
+  left: 10px;
+}
+
+/* animation ลอยขึ้น */
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -200px) rotate(-45deg) scale(1.5);
+  }
+}
+
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+
+
+
+
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(45deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh) rotate(45deg);
+    opacity: 0;
+  }
+}
